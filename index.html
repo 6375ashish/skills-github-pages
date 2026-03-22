@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxa Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-frame" aria-label="Voice-controlled mobile dashboard">
+        <header class="hero-card">
+          <div>
+            <p class="eyebrow">Voice-first mobile assistant</p>
+            <h1>Control your phone with simple voice commands.</h1>
+            <p class="hero-copy">
+              Voxa Mobile is a mobile-friendly web app concept that turns spoken requests into quick device actions like opening apps, changing brightness, toggling Wi-Fi, and setting focus mode.
+            </p>
+          </div>
+          <button id="listenButton" class="listen-button" type="button" aria-pressed="false">
+            <span class="mic-icon">🎙️</span>
+            <span>Start listening</span>
+          </button>
+        </header>
+
+        <section class="status-bar" aria-label="Device status">
+          <article class="status-pill">
+            <span class="label">Wi-Fi</span>
+            <strong id="wifiStatus">On</strong>
+          </article>
+          <article class="status-pill">
+            <span class="label">Bluetooth</span>
+            <strong id="bluetoothStatus">Off</strong>
+          </article>
+          <article class="status-pill">
+            <span class="label">Flashlight</span>
+            <strong id="flashlightStatus">Off</strong>
+          </article>
+          <article class="status-pill">
+            <span class="label">Focus</span>
+            <strong id="focusStatus">Off</strong>
+          </article>
+        </section>
+
+        <section class="panel command-panel">
+          <div class="panel-heading">
+            <h2>Say a command</h2>
+            <span class="live-dot" id="liveIndicator">Idle</span>
+          </div>
+          <p class="transcript" id="transcript">Tap the microphone and say something like “open maps” or “set brightness to 70%”.</p>
+          <div class="command-chips" aria-label="Example commands">
+            <button class="chip" type="button" data-command="Open camera">Open camera</button>
+            <button class="chip" type="button" data-command="Turn on flashlight">Turn on flashlight</button>
+            <button class="chip" type="button" data-command="Set brightness to 70%">Set brightness to 70%</button>
+            <button class="chip" type="button" data-command="Enable focus mode">Enable focus mode</button>
+          </div>
+        </section>
+
+        <section class="grid-layout">
+          <article class="panel control-panel">
+            <div class="panel-heading">
+              <h2>Quick controls</h2>
+              <p>Changes respond to voice or tap.</p>
+            </div>
+            <label class="slider-row" for="brightnessRange">
+              <span>Brightness</span>
+              <strong id="brightnessValue">65%</strong>
+            </label>
+            <input id="brightnessRange" type="range" min="0" max="100" value="65" />
+
+            <label class="slider-row" for="volumeRange">
+              <span>Volume</span>
+              <strong id="volumeValue">40%</strong>
+            </label>
+            <input id="volumeRange" type="range" min="0" max="100" value="40" />
+
+            <div class="toggle-grid">
+              <button class="toggle-card active" type="button" data-toggle="wifi">Wi-Fi</button>
+              <button class="toggle-card" type="button" data-toggle="bluetooth">Bluetooth</button>
+              <button class="toggle-card" type="button" data-toggle="flashlight">Flashlight</button>
+              <button class="toggle-card" type="button" data-toggle="focus">Focus mode</button>
+            </div>
+          </article>
+
+          <article class="panel apps-panel">
+            <div class="panel-heading">
+              <h2>Apps</h2>
+              <p id="appState">Camera ready</p>
+            </div>
+            <div class="app-grid">
+              <button class="app-card active" type="button" data-app="camera">📷<span>Camera</span></button>
+              <button class="app-card" type="button" data-app="maps">🗺️<span>Maps</span></button>
+              <button class="app-card" type="button" data-app="music">🎵<span>Music</span></button>
+              <button class="app-card" type="button" data-app="messages">💬<span>Messages</span></button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel activity-panel">
+          <div class="panel-heading">
+            <h2>Recent actions</h2>
+            <p>Latest command feedback</p>
+          </div>
+          <ul id="activityLog" class="activity-log">
+            <li>System ready for your first voice command.</li>
+          </ul>
+        </section>
+
+        <section class="panel note-panel">
+          <h2>How it works</h2>
+          <p>
+            This prototype uses the browser Speech Recognition API when available. If voice input is not supported, you can still test the experience by tapping the example commands and control buttons.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -52,3 +52,8 @@ Get help: [Post in our discussion board](https://github.com/orgs/skills/discussi
 &copy; 2023 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
 
 </footer>
+
+## Demo app
+
+This repository now includes a mobile-first GitHub Pages app prototype called **Voxa Mobile**. Open `index.html` in GitHub Pages to try a voice-driven mobile control dashboard with quick actions for apps, volume, brightness, Wi-Fi, Bluetooth, flashlight, and focus mode.
+
